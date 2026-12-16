@@ -287,8 +287,8 @@ footer a{color:var(--muted);border-bottom:1px solid var(--line)}
       <span class="eyebrow">Share</span>
       <h2>Scan to open the programme</h2>
       <p>Download the QR code for your flyer, invitation or banner. It opens this page on any phone.</p>
-      <!-- <label class="linkfield"><span>Link used in the QR code</span>
-        <input id="linkInput" type="url" inputmode="url" placeholder="Paste your live website link here" autocomplete="off" spellcheck="false"></label> -->
+      <label class="linkfield"><span>Link used in the QR code</span>
+        <input id="linkInput" type="url" inputmode="url" placeholder="Paste your live website link here" autocomplete="off" spellcheck="false"></label>
       <div class="cta">
         <button class="btn solid" id="dlPng" type="button">Download PNG</button>
         <button class="btn" id="dlSvg" type="button">Download SVG</button>
@@ -2616,7 +2616,7 @@ const EVENT = {
   time:      '2:00 PM',                  // e.g. '10:00 AM'
   venue:     'Yehowa Da Events Centre, Mamprobi near Santana',
   mapQuery:  'Yehowa Da Events Centre, Mamprobi, Accra, Ghana',
-  siteUrl:   ''   // paste your live link here, e.g. 'https://pastor60.vercel.app' (leave empty to auto-detect)
+  siteUrl:   'https://60th-birthday-celebration.vercel.app'   // the link the QR code opens
 };
 
 document.querySelectorAll('[data-bind]').forEach(el => {
@@ -2671,6 +2671,7 @@ function normalise(v) {
   return /^https?:/i.test(v) ? v : 'https://' + v;
 }
 function refresh() {
+ try {
   current = normalise(input.value);
   const ok = current.length > 8;
   btns.forEach(b => b.disabled = !ok);
@@ -2680,6 +2681,7 @@ function refresh() {
          c.fillStyle = '#8a91a8'; c.font = '22px sans-serif'; c.textAlign = 'center';
          c.fillText('Paste your website link', 200, 190); c.fillText('to create the QR code', 200, 222);
          statusEl.textContent = 'Paste your website link above to create the QR code.'; }
+ } catch (err) { statusEl.textContent = 'QR error: ' + err.message; }
 }
 input.value = siteUrl;
 input.addEventListener('input', refresh);
@@ -2692,7 +2694,7 @@ document.getElementById('dlSvg').onclick = () => {
 };
 document.getElementById('copyLink').onclick = async () => {
   try { await navigator.clipboard.writeText(current); flash('Link copied'); }
-  catch (e) { prompt('Copy this link:', current); }
+  catch (e) { input.select(); document.execCommand('copy'); flash('Link copied'); }
 };
 refresh();
 </script>
